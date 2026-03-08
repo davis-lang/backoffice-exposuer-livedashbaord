@@ -1,0 +1,218 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-mono: 'DM Mono', monospace;
+  --font-sans: 'Space Grotesk', sans-serif;
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* ── White / Light theme ───────────────────────────────────────────────── */
+  --background:         oklch(0.975 0.002 255);   /* near-white page bg */
+  --foreground:         oklch(0.18  0.015 255);   /* near-black text */
+  --card:               oklch(1.00  0     0);     /* pure white cards */
+  --card-foreground:    oklch(0.18  0.015 255);
+  --popover:            oklch(1.00  0     0);
+  --popover-foreground: oklch(0.18  0.015 255);
+  --primary:            oklch(0.50  0.22  255);   /* blue-600 equivalent */
+  --primary-foreground: oklch(0.99  0     0);
+  --secondary:          oklch(0.94  0.005 255);   /* light grey */
+  --secondary-foreground: oklch(0.30 0.015 255);
+  --muted:              oklch(0.94  0.005 255);
+  --muted-foreground:   oklch(0.52  0.012 255);
+  --accent:             oklch(0.92  0.008 255);
+  --accent-foreground:  oklch(0.18  0.015 255);
+  --destructive:        oklch(0.55  0.22  25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border:             oklch(0.88  0.006 255);
+  --input:              oklch(0.90  0.005 255);
+  --ring:               oklch(0.50  0.22  255);
+
+  /* Charts */
+  --chart-1: oklch(0.50 0.22 255);
+  --chart-2: oklch(0.55 0.18 160);
+  --chart-3: oklch(0.65 0.18 80);
+  --chart-4: oklch(0.55 0.22 25);
+  --chart-5: oklch(0.55 0.20 300);
+
+  /* Sidebar — slightly off-white with a subtle blue tint */
+  --sidebar:                  oklch(0.96  0.006 255);
+  --sidebar-foreground:       oklch(0.22  0.015 255);
+  --sidebar-primary:          oklch(0.50  0.22  255);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent:           oklch(0.91  0.008 255);
+  --sidebar-accent-foreground: oklch(0.18 0.015 255);
+  --sidebar-border:           oklch(0.86  0.006 255);
+  --sidebar-ring:             oklch(0.50  0.22  255);
+
+  /* Risk semantic colors — solid, no opacity */
+  --risk-green-bg:    oklch(0.94 0.08 160);
+  --risk-green-text:  oklch(0.38 0.14 160);
+  --risk-green-border:oklch(0.78 0.12 160);
+
+  --risk-amber-bg:    oklch(0.96 0.08 80);
+  --risk-amber-text:  oklch(0.45 0.14 70);
+  --risk-amber-border:oklch(0.80 0.14 80);
+
+  --risk-red-bg:      oklch(0.95 0.08 25);
+  --risk-red-text:    oklch(0.42 0.18 25);
+  --risk-red-border:  oklch(0.75 0.16 25);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1440px;
+    }
+  }
+
+  /* Monospace for financial data */
+  .font-data {
+    font-family: 'DM Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Risk badge styles — fully opaque */
+  .risk-green {
+    background-color: var(--risk-green-bg);
+    color: var(--risk-green-text);
+    border: 1px solid var(--risk-green-border);
+  }
+  .risk-amber {
+    background-color: var(--risk-amber-bg);
+    color: var(--risk-amber-text);
+    border: 1px solid var(--risk-amber-border);
+  }
+  .risk-red {
+    background-color: var(--risk-red-bg);
+    color: var(--risk-red-text);
+    border: 1px solid var(--risk-red-border);
+  }
+
+  /* Exposure bar */
+  .exposure-bar-track {
+    background-color: oklch(0.88 0.006 255);
+    border-radius: 2px;
+    height: 4px;
+    overflow: hidden;
+  }
+  .exposure-bar-fill-green { background-color: oklch(0.55 0.18 160); }
+  .exposure-bar-fill-amber { background-color: oklch(0.65 0.18 80); }
+  .exposure-bar-fill-red   { background-color: oklch(0.55 0.22 25); }
+
+  /* Live pulse */
+  @keyframes live-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  .live-dot {
+    animation: live-pulse 1.5s ease-in-out infinite;
+  }
+
+  /* Alert slide-in */
+  @keyframes slide-in-right {
+    from { transform: translateX(100%); opacity: 0; }
+    to   { transform: translateX(0);    opacity: 1; }
+  }
+  .alert-slide-in {
+    animation: slide-in-right 0.25s ease-out;
+  }
+
+  /* Number update flash */
+  @keyframes value-flash {
+    0%   { color: oklch(0.50 0.22 255); }
+    100% { color: inherit; }
+  }
+  .value-updated {
+    animation: value-flash 0.6s ease-out;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: oklch(0.82 0.006 255); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: oklch(0.72 0.010 255); }
+}
